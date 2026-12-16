@@ -29,8 +29,11 @@ class StudyTests(unittest.TestCase):
         catalog = self.study.catalog()
         self.assertEqual(len(catalog['groups']), 7)
         self.assertEqual(len(self.study.values), 100)
+        expected = {f'HV{i:03d}' for i in range(1, 21)} | {'HV027', 'HV029', 'HV031'}
+        self.assertEqual(catalog['ready_values'], len(expected))
+        self.assertEqual(catalog['image_count'], 5 * len(expected))
         for vid, value in self.study.values.items():
-            self.assertEqual(len(self.study.images(value)), 5 if int(vid[2:]) <= 20 else 0)
+            self.assertEqual(len(self.study.images(value)), 5 if vid in expected else 0)
             self.assertTrue(value['definitions'][0]['text'])
 
     def test_four_modes_and_export(self):
