@@ -19,6 +19,6 @@ for g in cfg['groups']:
 Visual scene seed: {scene}
 This candidate's direction: {variation}
 Natural plausible light, realistic textures and anatomy, ordinary contemporary surroundings. No readable text, titles, logos, watermarks, value labels, diagram, collage, advertising polish or unrelated symbolic props. Do not infer a person's moral traits from ethnicity, gender or appearance. For traditions and religious values, use a coherent respectful specific everyday context, not a mixture of stereotypes. Depict a candidate association with the value; do not present this as objectively validated. One photograph only. Candidate reference {v['id']}/{n:02d} (never write the reference in the image).'''
-   jobs.append({'value_id':v['id'],'number':n,'group':g['name'],'value':v['name'],'definition_id':'dataset','definition':v['definitions'][0]['text'],'scene':scene,'variation':variation,'prompt':prompt,'output':str(Path('images')/g['folder']/v['folder']/f'{n:02d}.png'),'status':'candidate_not_validated','generator':'built-in image_gen'})
+   jobs.append({'value_id':v['id'],'number':n,'group':g['name'],'value':v['name'],'definition_id':'dataset','definition':v['definitions'][0]['text'],'scene':scene,'variation':variation,'prompt':prompt,'output':str(Path('images')/g['folder']/v['folder']/f'{n:02d}.png'),'generator':'built-in image_gen'})
 (root/'data/image_jobs.json').write_text(json.dumps(jobs,ensure_ascii=False,indent=2))
 print(f'{len(jobs)} pilot image prompts prepared; no images generated.')
