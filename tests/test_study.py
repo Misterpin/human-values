@@ -29,7 +29,7 @@ class StudyTests(unittest.TestCase):
         catalog = self.study.catalog()
         self.assertEqual(len(catalog['groups']), 7)
         self.assertEqual(len(self.study.values), 100)
-        expected = {f'HV{i:03d}' for i in range(1, 21)} | {'HV027', 'HV029', 'HV031'}
+        expected = {f'HV{i:03d}' for i in range(1, 21)} | {'HV027', 'HV029', 'HV031', 'HV036', 'HV042', 'HV061'}
         self.assertEqual(catalog['ready_values'], len(expected))
         self.assertEqual(catalog['image_count'], 5 * len(expected))
         for vid, value in self.study.values.items():
